@@ -1,0 +1,1 @@
+Some data to compress with gzip pipeline.
