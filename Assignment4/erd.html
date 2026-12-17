@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Musicana ERD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 20px;
+    }
+    h1 { text-align: center; }
+    .note { text-align: center; color: #444; margin-bottom: 20px; }
+    svg { background: white; border: 1px solid #ccc; display: block; margin: 0 auto; }
+    .entity { fill: #fff8dc; stroke: #333; stroke-width: 2; }
+    .title { font-weight: bold; font-size: 16px; }
+    .attr { font-size: 13px; }
+    .rel { fill: #dbeafe; stroke: #333; stroke-width: 2; }
+    .line { stroke: #333; stroke-width: 2; fill: none; }
+    .card { font-size: 14px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Musicana ERD</h1>
+  <p class="note">Rectangles = entities &nbsp;|&nbsp; Diamonds = relationships &nbsp;|&nbsp; PK = primary key</p>
+
+  <svg width="1100" height="720" viewBox="0 0 1100 720">
+    <!-- Musician -->
+    <rect class="entity" x="40" y="40" width="200" height="150" />
+    <text class="title" x="90" y="65">Musician</text>
+    <text class="attr" x="55" y="90">musician_id (PK)</text>
+    <text class="attr" x="55" y="110">name</text>
+    <text class="attr" x="55" y="130">street</text>
+    <text class="attr" x="55" y="150">city</text>
+    <text class="attr" x="55" y="170">phone</text>
+
+    <!-- Instrument -->
+    <rect class="entity" x="860" y="40" width="200" height="110" />
+    <text class="title" x="905" y="65">Instrument</text>
+    <text class="attr" x="875" y="95">name (PK)</text>
+    <text class="attr" x="875" y="115">musical_key</text>
+
+    <!-- plays -->
+    <polygon class="rel" points="550,80 620,120 550,160 480,120" />
+    <text class="title" x="528" y="125">plays</text>
+    <line class="line" x1="240" y1="115" x2="480" y2="120" />
+    <line class="line" x1="620" y1="120" x2="860" y2="95" />
+    <text class="card" x="300" y="105">M</text>
+    <text class="card" x="800" y="90">N</text>
+
+    <!-- Album -->
+    <rect class="entity" x="40" y="300" width="200" height="130" />
+    <text class="title" x="105" y="325">Album</text>
+    <text class="attr" x="55" y="350">album_id (PK)</text>
+    <text class="attr" x="55" y="370">title</text>
+    <text class="attr" x="55" y="390">copyright_date</text>
+
+    <!-- produces -->
+    <polygon class="rel" points="140,210 200,245 140,280 80,245" />
+    <text class="title" x="112" y="250">produces</text>
+    <line class="line" x1="140" y1="190" x2="140" y2="210" />
+    <line class="line" x1="140" y1="280" x2="140" y2="300" />
+    <text class="card" x="150" y="205">1</text>
+    <text class="card" x="150" y="298">N</text>
+
+    <!-- Song -->
+    <rect class="entity" x="860" y="300" width="200" height="110" />
+    <text class="title" x="930" y="325">Song</text>
+    <text class="attr" x="875" y="355">title (PK)</text>
+    <text class="attr" x="875" y="375">author</text>
+
+    <!-- contains -->
+    <polygon class="rel" points="550,310 630,355 550,400 470,355" />
+    <text class="title" x="518" y="360">contains</text>
+    <line class="line" x1="240" y1="360" x2="470" y2="355" />
+    <line class="line" x1="630" y1="355" x2="860" y2="355" />
+    <text class="card" x="300" y="348">1</text>
+    <text class="card" x="800" y="348">N</text>
+
+    <!-- performs -->
+    <polygon class="rel" points="550,500 630,545 550,590 470,545" />
+    <text class="title" x="515" y="550">performs</text>
+    <line class="line" x1="140" y1="190" x2="140" y2="545" />
+    <line class="line" x1="140" y1="545" x2="470" y2="545" />
+    <line class="line" x1="960" y1="410" x2="960" y2="545" />
+    <line class="line" x1="630" y1="545" x2="960" y2="545" />
+    <text class="card" x="300" y="535">M</text>
+    <text class="card" x="800" y="535">N</text>
+  </svg>
+</body>
+</html>
